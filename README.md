@@ -30,6 +30,100 @@ The database contains **8 related tables**:
 
 Primary keys identify records, while foreign keys connect related entities and help maintain referential integrity.
 
+## Database Relationship Diagram
+
+The ER diagram below shows how the tables connect through their primary and foreign keys.
+
+```mermaid
+erDiagram
+    HOSPITALS ||--o{ DEPARTMENTS : contains
+    HOSPITALS ||--o{ DOCTORS : employs
+    DEPARTMENTS ||--o{ ROOMS : has
+    PATIENTS ||--o{ APPOINTMENTS : books
+    DOCTORS ||--o{ APPOINTMENTS : attends
+    PATIENTS ||--o{ PRESCRIPTIONS : receives
+    DOCTORS ||--o{ PRESCRIPTIONS : issues
+    MEDICATIONS ||--o{ PRESCRIPTIONS : includes
+
+    HOSPITALS {
+        int hospital_id PK
+        varchar name
+        varchar address
+        varchar phone
+    }
+    DEPARTMENTS {
+        int department_id PK
+        int hospital_id FK
+        varchar name
+    }
+    DOCTORS {
+        int doctor_id PK
+        int hospital_id FK
+        varchar name
+        varchar specialty
+        varchar email
+    }
+    PATIENTS {
+        int patient_id PK
+        varchar name
+        date dob
+        varchar address
+        varchar phone
+    }
+    APPOINTMENTS {
+        int appointment_id PK
+        int patient_id FK
+        int doctor_id FK
+        date appointment_date
+        varchar reason
+    }
+    ROOMS {
+        int room_id PK
+        int department_id FK
+        varchar room_no
+        int capacity
+    }
+    MEDICATIONS {
+        int medication_id PK
+        varchar name
+        varchar description
+    }
+    PRESCRIPTIONS {
+        int prescription_id PK
+        int patient_id FK
+        int doctor_id FK
+        int medication_id FK
+        date prescribed_date
+    }
+```
+
+## SQL Analysis Map
+
+This mindmap summarizes the main business areas explored by the 18 SQL queries.
+
+```mermaid
+mindmap
+  root((Hospital SQL Analysis))
+    Patient and Appointment Analysis
+      Patient demographics
+      Monthly appointment trends
+      Frequent visits
+      Emergency age groups
+      Latest appointments
+      Cross-hospital visits
+    Hospital and Resource Analysis
+      Doctors per hospital
+      Lowest doctor count
+      Department listings
+      Room capacity
+      Department capacity ranking
+    Medication and Data Checks
+      Patient prescriptions
+      Medication keyword search
+      Most prescribed medications
+      Patients without prescriptions
+```
+
 ## What the SQL Analysis Covers
 
 The project includes 18 queries, grouped around common hospital reporting needs.
